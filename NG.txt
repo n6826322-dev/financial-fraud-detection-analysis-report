@@ -1,0 +1,40 @@
+-- Average and Median Comparison
+SELECT
+    Fraud_Status,
+    ROUND(AVG(Amount_INR), 2) AS Avg_Amount,
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY Amount_INR) AS Median_Amount
+FROM transactions
+GROUP BY Fraud_Status;
+
+-- Fraud rate by amount range
+SELECT
+    CASE
+        WHEN Amount_INR BETWEEN 0 AND 5000   THEN '0–5K'
+        WHEN Amount_INR BETWEEN 5001 AND 20000 THEN '5K–20K'
+        WHEN Amount_INR BETWEEN 20001 AND 50000 THEN '20K–50K'
+        ELSE '50K–100K'
+    END AS Amount_Range,
+    COUNT(*) AS Total,
+    SUM(CASE WHEN Fraud_Status = 'Fraud' THEN 1 ELSE 0 END) AS Fraud_Count,
+    ROUND(SUM(CASE WHEN Fraud_Status = 'Fraud' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS Fraud_Pct
+FROM transactions
+GROUP BY Amount_Range
+ORDER BY MIN(Amount_INR);
+Python Code
+# Statistical comparison
+legit = df[df['Is_Fraud'] == 0]['Amount_INR']
+fraud = df[df['Is_Fraud'] == 1]['Amount_INR']
+
+print(f"Legitimate → Mean: ₹{legit.mean():,.0f}  Median: ₹{legit.median():,.0f}")
+print(f"Fraud      → Mean: ₹{fraud.mean():,.0f}  Median: ₹{fraud.median():,.0f}")
+
+# Binning by amount range
+bins   = [0, 5000, 20000, 50000, 100000]
+labels = ['0–5K', '5K–20K', '20K–50K', '50K–100K']
+df['Amount_Range'] = pd.cut(df['Amount_INR'], bins=bins, labels=labels, include_lowest=True)
+
+q2 = df.groupby('Amount_Range', observed=True).agg(
+    Total=('Is_Fraud', 'count'),
+    Fraud_Count=('Is_Fraud', 'sum')
+).reset_index()
+q2['Fraud_Pct'] = round(q2['Fraud_Count'] / q2['Total'] * 100, 2)
