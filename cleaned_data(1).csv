@@ -1,0 +1,21 @@
+Transaction_ID,Transaction_Date,Payment_Method,Amount_INR,Merchant_Category,Transaction_Location,Device_Type,Transactions_Last_24h,Account_Age_Days,Fraud_Status
+TXN1001,2026-11-01,UPI,850.0,Groceries,Hyderabad,Android,3.0,420.0,Legitimate
+TXN1002,2026-11-01,Credit Card,24500.0,Electronics,Mumbai,Windows,1.0,900.0,Legitimate
+TXN1003,2026-11-02,UPI,49999.0,Electronics,Unknown City,Android,18.0,12.0,Fraud
+TXN1004,2026-11-02,Debit Card,1200.0,Fuel,Hyderabad,Android,2.0,730.0,Legitimate
+TXN1005,2026-11-03,Net Banking,78000.0,Jewellery,Delhi,Windows,14.0,8.0,Fraud
+TXN1006,2026-11-03,UPI,320.0,Food,Hyderabad,Android,4.0,365.0,Legitimate
+TXN1007,2026-11-04,Credit Card,18500.0,Travel,Bengaluru,iOS,2.0,1200.0,Legitimate
+TXN1008,2026-11-04,UPI,65000.0,Gift Cards,Unknown City,Android,22.0,5.0,Fraud
+TXN1009,2026-11-05,Debit Card,2100.0,Shopping,Chennai,iOS,3.0,540.0,Legitimate
+TXN1010,2026-11-05,UPI,27500.0,Electronics,Hyderabad,Android,16.0,20.0,Fraud
+TXN1011,2026-11-06,Net Banking,5400.0,Education,Pune,Windows,1.0,1500.0,Legitimate
+TXN1012,2026-11-06,Credit Card,92000.0,Luxury Goods,Unknown City,Windows,19.0,3.0,Fraud
+TXN1013,2026-11-07,UPI,999.0,Food,Hyderabad,Android,5.0,210.0,Legitimate
+TXN1014,2026-11-07,Debit Card,36000.0,Electronics,Jaipur,Android,13.0,15.0,Fraud
+TXN1015,2026-11-08,Credit Card,7200.0,Shopping,Mumbai,iOS,2.0,800.0,Legitimate
+TXN1016,2026-11-08,UPI,48500.0,Online Services,Unknown City,Android,17.0,7.0,Fraud
+TXN1017,2026-11-09,Net Banking,15000.0,Bills,Hyderabad,Windows,1.0,1100.0,Legitimate
+TXN1018,2026-11-09,UPI,58000.0,Gift Cards,Kolkata,Android,20.0,10.0,Fraud
+TXN1019,2026-11-10,Debit Card,1750.0,Fuel,Bengaluru,iOS,2.0,650.0,Legitimate
+TXN1020,2026-11-10,Credit Card,41000.0,Travel,Unknown City,Windows,15.0,6.0,Fraud
